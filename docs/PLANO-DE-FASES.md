@@ -29,6 +29,7 @@ Acompanhamento do projeto. Cada fase só avança com aprovação explícita do F
 - [x] `README.md` em português, passo a passo
 - [x] Config e PlaceholderStrategy validados com Freqtrade 2026.9 (`show-config`, `list-strategies`)
 - [x] Pesquisa de corretoras fora do Brasil e corretora configurável via `.env` (`docs/CORRETORAS.md`)
+- [x] Estudo da BingX (`docs/BINGX.md`): não recomendada para dinheiro real
 - [ ] Validação na VPS real pelo Flávio (`make up`, `/status` no Telegram, FreqUI pelo túnel)
 
 ## Fase 1 — Dados e estratégias

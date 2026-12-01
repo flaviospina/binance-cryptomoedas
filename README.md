@@ -29,7 +29,8 @@ bot-cripto/
 │   └── check-seguranca.sh      # Checklist automático antes de subir o bot
 └── docs/
     ├── PLANO-DE-FASES.md       # Acompanhamento das fases e decisões pendentes
-    └── CORRETORAS.md           # Comparação de corretoras (Binance, OKX, KuCoin, Kraken...)
+    ├── CORRETORAS.md           # Comparação de corretoras (Binance, OKX, KuCoin, Kraken...)
+    └── BINGX.md                # Estudo específico da BingX
 ```
 
 Stack: **Freqtrade** (`freqtradeorg/freqtrade:stable`) → **CCXT** → **Binance Spot**.

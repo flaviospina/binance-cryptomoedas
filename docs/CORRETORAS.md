@@ -72,7 +72,8 @@ secundárias; confirmar na página de taxas de cada uma antes de decidir.
 | **KuCoin** | Kucoin Brasil em exame (fonte divergente: um levantamento não achou o protocolo) | 0,10 % / 0,10 % | Média-alta; mais altcoins pequenas | Boa | Alternativa aceitável; mais risco de pares ilíquidos. |
 | **Kraken** | Pedido em exame (Payward Brasil) | 0,16 % / 0,26 % (Pro) | Alta em BTC/ETH, menor em alts USDT | **Ruim** (720 candles; precisa baixar trades) | Regulatoriamente sólida, mas cara e trabalhosa para backtest. |
 | **Bitget** | Sem declaração pública localizada; resultado de busca cita incidente de segurança em set/2026 (não verificado) | 0,10 % / 0,10 % | Média | Boa | Não recomendo sem confirmar situação no BC e o incidente. |
-| **Gate.io / HTX / BingX** | Não encontrei protocolo no BC | 0,09–0,20 % | Média | Boa | Risco de perder acesso/ponte bancária; não recomendo. |
+| **BingX** | Nenhum protocolo no BC localizado; hack de US$ 43–52 mi em set/2024; PoR contestada; reclamações de saque | 0,10 % / 0,10 % (VIP exige API ≤ 20 %) | Média (CoinGecko ~17º) | Boa (1 000 candles/chamada) | Tecnicamente ok no Freqtrade, mas **não usar com dinheiro real**. Estudo em `docs/BINGX.md`. |
+| **Gate.io / HTX** | Não encontrei protocolo no BC | 0,09–0,20 % | Média | Boa | Risco de perder acesso/ponte bancária; não recomendo. |
 | **Bybit** | Bybit Brasil em exame | 0,10 % / 0,10 % | Alta | Boa | **Descartada**: sem stoploss na exchange em Spot. |
 
 ## 4. Imposto: por que "fora do Brasil" pode custar mais (confirmar com o contador)
