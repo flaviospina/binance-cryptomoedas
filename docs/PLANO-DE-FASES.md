@@ -13,6 +13,7 @@ Acompanhamento do projeto. Cada fase só avança com aprovação explícita do F
 | 5 | Máximo de operações abertas | 3 | |
 | 6 | Taxa real da sua conta Binance (0,1 % padrão; menor com VIP/BNB?) | 0,1 % por lado | |
 | 7 | Timeframes: 1h e 4h apenas, ou incluir 15m? | 1h e 4h | |
+| 8 | Corretora: manter Binance (Brasil) ou trocar para OKX? (ver `docs/CORRETORAS.md`) | Binance; OKX pronta no `.env` | |
 
 ## Fase 0 — Ambiente ✅ (entregue, aguardando aprovação)
 
@@ -27,6 +28,7 @@ Acompanhamento do projeto. Cada fase só avança com aprovação explícita do F
 - [x] `scripts/check-seguranca.sh` (checklist automático antes de subir)
 - [x] `README.md` em português, passo a passo
 - [x] Config e PlaceholderStrategy validados com Freqtrade 2026.9 (`show-config`, `list-strategies`)
+- [x] Pesquisa de corretoras fora do Brasil e corretora configurável via `.env` (`docs/CORRETORAS.md`)
 - [ ] Validação na VPS real pelo Flávio (`make up`, `/status` no Telegram, FreqUI pelo túnel)
 
 ## Fase 1 — Dados e estratégias

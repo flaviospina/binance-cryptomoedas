@@ -33,9 +33,19 @@ if [[ -f .env ]]; then
   else
     ok "dry-run ligado"
   fi
-  # chaves
+  # corretora e chaves
+  exch=$(grep -E '^FREQTRADE__EXCHANGE__NAME=' .env | cut -d= -f2-); exch=${exch:-binance}
+  case "${exch}" in
+    binance|okx|kucoin|kraken|bitget) ok "Corretora: ${exch} (suportada, com stoploss na exchange em Spot)" ;;
+    bybit) fail "Corretora bybit não tem stoploss na exchange em Spot (ver docs/CORRETORAS.md)" ;;
+    *) warn "Corretora '${exch}' fora da lista recomendada (ver docs/CORRETORAS.md)" ;;
+  esac
   key=$(grep -E '^FREQTRADE__EXCHANGE__KEY=' .env | cut -d= -f2-)
-  [[ -z "${key}" ]] && warn "Chave da Binance vazia (ok em dry-run)" || ok "Chave da Binance definida"
+  [[ -z "${key}" ]] && warn "Chave da API vazia (ok em dry-run)" || ok "Chave da API definida"
+  pass=$(grep -E '^FREQTRADE__EXCHANGE__PASSWORD=' .env | cut -d= -f2-)
+  case "${exch}" in okx|kucoin|bitget)
+    [[ -n "${pass}" || -z "${key}" ]] && ok "Passphrase da API definida (ou dry-run sem chave)" || fail "${exch} exige FREQTRADE__EXCHANGE__PASSWORD (passphrase da API)" ;;
+  esac
   pw=$(grep -E '^FREQTRADE__API_SERVER__PASSWORD=' .env | cut -d= -f2-)
   [[ ${#pw} -ge 16 ]] && ok "Senha do FreqUI com ${#pw} caracteres" || fail "Senha do FreqUI vazia ou curta (<16). Gere com: openssl rand -base64 24"
   jwt=$(grep -E '^FREQTRADE__API_SERVER__JWT_SECRET_KEY=' .env | cut -d= -f2-)
@@ -66,10 +76,10 @@ if python3 -c "import json,sys; c=json.load(open('user_data/config.json')); sys.
 else
   fail "trading_mode diferente de spot no config.json"
 fi
-if python3 -c "import json,sys; c=json.load(open('user_data/config.json')); sys.exit(0 if any(b.startswith('BNB') for b in c['exchange']['pair_blacklist']) else 1)"; then
-  ok "BNB na blacklist"
+if python3 -c "import json,sys; c=json.load(open('user_data/config.json')); sys.exit(0 if any('BNB' in b for b in c['exchange']['pair_blacklist']) else 1)"; then
+  ok "BNB/KCS/OKB (tokens de taxa) na blacklist"
 else
-  fail "BNB/* não está na blacklist"
+  fail "Tokens de taxa (BNB etc.) não estão na blacklist"
 fi
 if python3 -c "import json,sys; c=json.load(open('user_data/config.json')); sys.exit(0 if c.get('order_types',{}).get('stoploss_on_exchange') else 1)"; then
   ok "stoploss_on_exchange = true"

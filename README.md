@@ -18,7 +18,7 @@ bot-cripto/
 ├── .env.example                # Modelo das variáveis de ambiente (copie para .env)
 ├── Makefile                    # Atalhos: make up / logs / backtest / backup ...
 ├── user_data/
-│   ├── config.json             # Config base: dry-run, Spot, stoploss na exchange, pairlist dinâmica
+│   ├── config.json             # Config base: dry-run, Spot, stoploss na exchange, pairlist dinâmica (corretora via .env)
 │   ├── strategies/             # Estratégias (Fase 1). Hoje: PlaceholderStrategy (não opera)
 │   ├── data/                   # Candles baixados (não versionado)
 │   ├── logs/                   # Logs do bot (não versionado)
@@ -28,7 +28,8 @@ bot-cripto/
 │   ├── backup.sh               # Backup diário do SQLite + configs
 │   └── check-seguranca.sh      # Checklist automático antes de subir o bot
 └── docs/
-    └── PLANO-DE-FASES.md       # Acompanhamento das fases e decisões pendentes
+    ├── PLANO-DE-FASES.md       # Acompanhamento das fases e decisões pendentes
+    └── CORRETORAS.md           # Comparação de corretoras (Binance, OKX, KuCoin, Kraken...)
 ```
 
 Stack: **Freqtrade** (`freqtradeorg/freqtrade:stable`) → **CCXT** → **Binance Spot**.
@@ -198,11 +199,21 @@ no cron. O `.env` **não entra** no backup: guarde-o num cofre de senhas.
 | Tamanho da posição | `stake_amount: unlimited` + `tradable_balance_ratio: 0.99` | capital ÷ 3 por operação; na Fase 1 a estratégia ajusta pelo risco (1–2 % por operação) |
 | Stoploss | `order_types.stoploss_on_exchange` | `true` — a ordem de stop fica na Binance, protege mesmo com a VPS fora |
 | Pares | `pairlists` | top 20 por volume em USDT, listados há ≥ 180 dias, spread ≤ 0,3 %, filtros de preço e volatilidade |
-| Blacklist | `exchange.pair_blacklist` | `BNB/*`, stablecoins, tokens alavancados (UP/DOWN/BULL/BEAR), wrapped, LUNA/FTT |
+| Blacklist | `exchange.pair_blacklist` | tokens de taxa das corretoras (`BNB`, `KCS`, `OKB`...), stablecoins, tokens alavancados (UP/DOWN/BULL/BEAR), wrapped, LUNA/FTT |
 | Proteções (`StoplossGuard`, `MaxDrawdown`, `CooldownPeriod`, `LowProfitPairs`) | estratégia (Fase 1) | kill-switch em 15 % de drawdown (a confirmar) |
 
 Por que `BNB/*` na blacklist: a Binance pode cobrar taxas em BNB, e o Freqtrade
 recomenda não operar o par para não confundir saldo de taxa com saldo de posição.
+
+## Qual corretora?
+
+O projeto nasce na **Binance** (hoje Binance Brasil, após a regulação do BC de 2026),
+mas a corretora é escolhida no `.env` (`FREQTRADE__EXCHANGE__NAME`). A comparação das
+alternativas de fora do Brasil suportadas pelo Freqtrade (OKX, KuCoin, Kraken, Bitget),
+a situação de cada uma no Banco Central, taxas, dados para backtest e o impacto
+tributário estão em [`docs/CORRETORAS.md`](docs/CORRETORAS.md). Resumo: Binance como
+principal, OKX como alternativa pronta; Bybit descartada por não ter stoploss na
+exchange em Spot.
 
 ## Checklist de segurança
 

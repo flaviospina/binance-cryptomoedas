@@ -8,6 +8,8 @@ FT := $(COMPOSE) run --rm freqtrade
 CONFIG := /freqtrade/user_data/config.json
 STRATEGY ?= $(shell grep -E '^FREQTRADE_STRATEGY=' .env 2>/dev/null | cut -d= -f2)
 STRATEGY := $(if $(STRATEGY),$(STRATEGY),PlaceholderStrategy)
+EXCHANGE ?= $(shell grep -E '^FREQTRADE__EXCHANGE__NAME=' .env 2>/dev/null | cut -d= -f2)
+EXCHANGE := $(if $(EXCHANGE),$(EXCHANGE),binance)
 
 .DEFAULT_GOAL := help
 
@@ -50,6 +52,9 @@ list-strategies: ## Lista estratégias disponíveis em user_data/strategies
 list-pairs: ## Mostra os pares que a pairlist dinâmica selecionaria agora
 	$(FT) test-pairlist --config $(CONFIG)
 
+list-exchanges: ## Corretoras suportadas pelo Freqtrade (ver docs/CORRETORAS.md)
+	$(FT) list-exchanges
+
 tunnel-help: ## Mostra como abrir o túnel SSH para o FreqUI
 	@echo "No seu computador:  ssh -N -L 8080:127.0.0.1:8080 usuario@IP_DA_VPS"
 	@echo "Depois abra:        http://localhost:8080"
@@ -64,7 +69,7 @@ DAYS  ?= 1095
 RANGE ?=
 
 download: ## Baixa candles históricos (PAIRS, TF, DAYS)
-	$(FT) download-data --config $(CONFIG) --exchange binance -p $(PAIRS) -t $(TF) --days $(DAYS)
+	$(FT) download-data --config $(CONFIG) --exchange $(EXCHANGE) -p $(PAIRS) -t $(TF) --days $(DAYS)
 
 backtest: ## Backtest com taxas (STRATEGY, RANGE=AAAAMMDD-AAAAMMDD)
 	$(FT) backtesting --config $(CONFIG) --strategy $(STRATEGY) $(if $(RANGE),--timerange $(RANGE),) --export trades --cache none
@@ -73,4 +78,4 @@ backtest: ## Backtest com taxas (STRATEGY, RANGE=AAAAMMDD-AAAAMMDD)
 backup: ## Backup do banco + configs em ./backups
 	@bash scripts/backup.sh
 
-.PHONY: help check up down restart logs ps pull shell show-config list-strategies list-pairs tunnel-help download backtest backup
+.PHONY: help check up down restart logs ps pull shell show-config list-strategies list-pairs list-exchanges tunnel-help download backtest backup
